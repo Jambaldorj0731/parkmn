@@ -1,0 +1,97 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Болд-Эрдэнэ Д.",
+      "email": "bold@example.mn",
+      "phone": "99112233",
+      "password": "123456",
+      "badge": "⭐ Premium гишүүн",
+      "isDark": false,
+      "mapLayer": "std",
+      "unreadCount": 3,
+      "selectedPayMethod": 1,
+      "selectedTopupAmount": 5000,
+      "selectedTopupMethod": 1
+    }
+  ],
+  "wallets": [
+    {
+      "userId": 1,
+      "balance": 12212
+    }
+  ],
+  "vehicles": [
+    {
+      "id": 1,
+      "userId": 1,
+      "plate": "1234 АА",
+      "name": "Toyota Camry 2020 · Цагаан",
+      "isDefault": true
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "plate": "5678 ВВ",
+      "name": "Lexus RX 2019 · Хар",
+      "isDefault": false
+    }
+  ],
+  "sessions": [],
+  "history": [
+    {
+      "id": 6,
+      "userId": 1,
+      "name": "Сансар Plaza",
+      "date": "2026.03.28 15:50:11",
+      "duration": "0 мин",
+      "amount": "₮288",
+      "status": "paid"
+    },
+    {
+      "id": 1,
+      "userId": 1,
+      "name": "Сансар Plaza",
+      "date": "2025-03-15  14:30",
+      "duration": "2ц 30мин",
+      "amount": "₮1,250",
+      "status": "paid"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "name": "Цэнтрал тауэр",
+      "date": "2025-03-14  09:00",
+      "duration": "1ц 15мин",
+      "amount": "₮750",
+      "status": "paid"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "name": "Гандан авто",
+      "date": "2025-03-12  18:45",
+      "duration": "45 мин",
+      "amount": "₮225",
+      "status": "paid"
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "name": "Сансар Plaza",
+      "date": "2025-03-10  11:00",
+      "duration": "3ц",
+      "amount": "₮1,800",
+      "status": "paid"
+    },
+    {
+      "id": 5,
+      "userId": 1,
+      "name": "State Dept.",
+      "date": "2025-03-08  16:20",
+      "duration": "—",
+      "amount": "₮0",
+      "status": "cancelled"
+    }
+  ]
+}

@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="mn" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ParkGo — Smart Parking</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+
+<!-- ICONS -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></symbol>
+<symbol id="ic-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></symbol>
+<symbol id="ic-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></symbol>
+<symbol id="ic-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+<symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="ic-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="22" height="15" rx="3"/><path d="M1 10h22"/><circle cx="18" cy="15" r="1.5" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2.5-5h11L19 12v5h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M5 12h14"/></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></symbol>
+<symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+<symbol id="ic-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></symbol>
+<symbol id="ic-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+<symbol id="ic-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></symbol>
+<symbol id="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></symbol>
+<symbol id="ic-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></symbol>
+<symbol id="ic-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></symbol>
+<symbol id="ic-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-width="2.5"/></symbol>
+<symbol id="ic-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+<symbol id="ic-park" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 010 6H9"/></symbol>
+<symbol id="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+<symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="ic-transfer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></symbol>
+<symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+<symbol id="ic-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+<symbol id="ic-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="5" y="5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="16" y="5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="5" y="16" width="3" height="3" fill="currentColor" stroke="none"/><path d="M14 14h2v2h-2zM18 14h3v3h-1M21 18v3h-3M14 18h2v3"/></symbol>
+<symbol id="ic-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></symbol>
+<symbol id="ic-navigate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
+<symbol id="ic-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+</defs>
+</svg>
+
+<!-- PHONE -->
+<div class="phone">
+  <!-- Side buttons -->
+  <div class="side-btn silent"></div>
+  <div class="side-btn vol-up"></div>
+  <div class="side-btn vol-dn"></div>
+  <div class="side-btn power"></div>
+
+  <!-- Dynamic Island -->
+  <div class="dynamic-island" id="dynamicIsland">
+    <div class="di-content">
+      <div class="di-live" id="diLive">
+        <div class="di-live-dot"></div>
+        <div class="di-live-text" id="diTimer">00:00</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span class="status-time" id="sTime">9:41</span>
+    <div class="status-icons">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:var(--text2)"><rect x="2" y="8" width="4" height="13" rx="1"/><rect x="9" y="5" width="4" height="16" rx="1"/><rect x="16" y="2" width="4" height="19" rx="1"/></svg>
+      <svg width="16" height="10" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--text2)"><path d="M1 4C4.5 1 9 0 12 0s7.5 1 11 4"/><path d="M4 7c2-1.5 5-2.5 8-2.5s6 1 8 2.5"/><path d="M8 10c1-.7 2.5-1.2 4-1.2s3 .5 4 1.2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+      <svg width="24" height="12" viewBox="0 0 26 13" fill="none" style="color:var(--text2)"><rect x="0.5" y="0.5" width="21" height="12" rx="2.5" stroke="currentColor" stroke-width="1.2"/><rect x="2" y="2" width="16" height="9" rx="1.5" fill="var(--green)"/><path d="M23 4.5v4a2 2 0 000-4z" fill="currentColor" opacity=".5"/></svg>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- SCREENS -->
+  <div class="screens">
+
+    <!-- ══ HOME ══ -->
+    <div class="screen active" id="home">
+      <div class="topbar">
+        <div class="greeting-block">
+          <div class="sub">Сайн байна уу 👋</div>
+          <div class="name">Болд-Эрдэнэ</div>
+        </div>
+        <div class="topbar-actions">
+          <div class="icon-btn notif-btn" onclick="openNotifPanel()">
+            <svg width="18" height="18" style="color:var(--text2)"><use href="#ic-bell"/></svg>
+            <div class="notif-pip"></div>
+          </div>
+          <div class="icon-btn" onclick="toggleTheme()" id="themeBtn">
+            <svg width="18" height="18" style="color:var(--text2)"><use href="#ic-moon"/></svg>
+          </div>
+          <div class="avatar-btn" onclick="goTab('profile')">Б</div>
+        </div>
+      </div>
+
+      <!-- SEARCH -->
+      <div class="home-search" onclick="goTab('map')">
+        <svg width="16" height="16" style="color:var(--green)"><use href="#ic-search"/></svg>
+        <span>Зогсоол нэр, гудамж хайх...</span>
+        <svg width="14" height="14" style="color:var(--text3)"><use href="#ic-filter"/></svg>
+      </div>
+
+      <!-- Session card -->
+      <div id="homeSessionCard"></div>
+
+      <!-- Nearby -->
+      <div class="sec-hdr">
+        <div class="sec-title">Ойр орчмын зогсоол</div>
+        <div class="sec-link" onclick="goTab('map')">Бүгд <svg width="13" height="13"><use href="#ic-arrow"/></svg></div>
+      </div>
+      <div class="nearby-scroll">
+        <div class="nearby-card" onclick="openParkModal('Сансар Plaza','Сансар, 3-р хороо','₮500/цаг',12,24)">
+          <div class="nc-top"><div class="nc-name">Сансар Plaza</div><div class="nc-badge green"><svg width="11" height="11" style="color:var(--green)"><use href="#ic-park"/></svg></div></div>
+          <div class="nc-dist"><svg width="10" height="10" style="color:var(--text3)"><use href="#ic-pin"/></svg> 0.3 км · 4 мин</div>
+          <div class="nc-avail">12 зогсоол</div>
+          <div class="nc-price">₮500 / цаг</div>
+          <div class="nc-bar"><div class="nc-bar-fill" style="width:50%"></div></div>
+        </div>
+        <div class="nearby-card" onclick="openParkModal('Гандан авто','Баянзүрх, Гандан','₮300/цаг',3,20)">
+          <div class="nc-top"><div class="nc-name">Гандан</div><div class="nc-badge yellow"><svg width="11" height="11" style="color:var(--yellow)"><use href="#ic-park"/></svg></div></div>
+          <div class="nc-dist"><svg width="10" height="10" style="color:var(--text3)"><use href="#ic-pin"/></svg> 0.8 км · 10 мин</div>
+          <div class="nc-avail low">3 зогсоол</div>
+          <div class="nc-price">₮300 / цаг</div>
+          <div class="nc-bar"><div class="nc-bar-fill low" style="width:15%"></div></div>
+        </div>
+        <div class="nearby-card">
+          <div class="nc-top"><div class="nc-name">State Dept.</div><div class="nc-badge red"><svg width="11" height="11" style="color:var(--red)"><use href="#ic-park"/></svg></div></div>
+          <div class="nc-dist"><svg width="10" height="10" style="color:var(--text3)"><use href="#ic-pin"/></svg> 1.2 км · 14 мин</div>
+          <div class="nc-avail full">Дүүрсэн</div>
+          <div class="nc-price">₮400 / цаг</div>
+          <div class="nc-bar"><div class="nc-bar-fill full" style="width:100%"></div></div>
+        </div>
+        <div class="nearby-card" onclick="openParkModal('Цэнтрал тауэр','Чингэлтэй, Цэнтрал','₮600/цаг',8,30)">
+          <div class="nc-top"><div class="nc-name">Цэнтрал</div><div class="nc-badge green"><svg width="11" height="11" style="color:var(--green)"><use href="#ic-park"/></svg></div></div>
+          <div class="nc-dist"><svg width="10" height="10" style="color:var(--text3)"><use href="#ic-pin"/></svg> 1.5 км · 18 мин</div>
+          <div class="nc-avail">8 зогсоол</div>
+          <div class="nc-price">₮600 / цаг</div>
+          <div class="nc-bar"><div class="nc-bar-fill" style="width:27%"></div></div>
+        </div>
+      </div>
+
+      <!-- Wallet -->
+      <div class="wallet-quick" onclick="goTab('profile')">
+        <div class="wq-left">
+          <div class="wq-lbl"><svg width="12" height="12" style="color:rgba(255,255,255,.4)"><use href="#ic-wallet"/></svg> ParkGo Хэтэвч</div>
+          <div class="wq-bal" id="walletBal">₮12,500</div>
+        </div>
+        <div class="wq-right"><svg width="13" height="13"><use href="#ic-arrow"/></svg> Цэнэглэх</div>
+      </div>
+
+      <!-- Recent -->
+      <div class="sec-hdr">
+        <div class="sec-title">Сүүлийн зогсоолууд</div>
+        <div class="sec-link" onclick="goTab('history')">Бүгд <svg width="13" height="13"><use href="#ic-arrow"/></svg></div>
+      </div>
+      <div class="hist-list" id="homeHistList"></div>
+    </div>
+
+    <!-- ══ MAP ══ -->
+    <div class="screen" id="map">
+      <div class="map-area">
+        <div class="map-search">
+          <svg width="16" height="16" style="color:var(--green);flex-shrink:0"><use href="#ic-search"/></svg>
+          <input type="text" placeholder="Зогсоол нэр, гудамж хайх..." id="mapSearchInput" oninput="handleMapSearch(this.value)">
+          <button class="map-search-clear" id="mapSearchClear" onclick="clearMapSearch()">
+            <svg width="10" height="10" style="color:#fff"><use href="#ic-close"/></svg>
+          </button>
+        </div>
+
+        <!-- Search results dropdown -->
+        <div class="search-results" id="searchResults">
+          <div class="sr-item" onclick="selectSearchResult('Сансар Plaza','Сансар, 3-р хороо','₮500/цаг',12,24)">
+            <div class="sr-item-icon green"><svg width="14" height="14" style="color:var(--green)"><use href="#ic-park"/></svg></div>
+            <div class="sr-item-body"><div class="sr-name">Сансар Plaza</div><div class="sr-sub">Сансар, 3-р хороо</div></div>
+            <div class="sr-item-dist">0.3 км</div>
+          </div>
+          <div class="sr-item" onclick="selectSearchResult('Гандан авто','Баянзүрх, Гандан','₮300/цаг',3,20)">
+            <div class="sr-item-icon yellow"><svg width="14" height="14" style="color:var(--yellow)"><use href="#ic-park"/></svg></div>
+            <div class="sr-item-body"><div class="sr-name">Гандан авто зогсоол</div><div class="sr-sub">Баянзүрх дүүрэг</div></div>
+            <div class="sr-item-dist">0.8 км</div>
+          </div>
+          <div class="sr-item" onclick="selectSearchResult('Цэнтрал тауэр','Чингэлтэй, Цэнтрал','₮600/цаг',8,30)">
+            <div class="sr-item-icon green"><svg width="14" height="14" style="color:var(--green)"><use href="#ic-park"/></svg></div>
+            <div class="sr-item-body"><div class="sr-name">Цэнтрал тауэр</div><div class="sr-sub">Чингэлтэй дүүрэг</div></div>
+            <div class="sr-item-dist">1.5 км</div>
+          </div>
+          <div class="sr-item">
+            <div class="sr-item-icon red"><svg width="14" height="14" style="color:var(--red)"><use href="#ic-park"/></svg></div>
+            <div class="sr-item-body"><div class="sr-name">Улсын их дэлгүүр</div><div class="sr-sub">Чингэлтэй дүүрэг</div></div>
+            <div class="sr-item-dist">1.2 км</div>
+          </div>
+        </div>
+
+        <svg class="map-svg" viewBox="0 0 430 460" xmlns="http://www.w3.org/2000/svg" id="mapSvg">
+          <rect width="430" height="460" fill="var(--map-bg)"/>
+          <!-- Roads -->
+          <rect x="0" y="205" width="430" height="44" fill="var(--map-road)"/>
+          <rect x="168" y="0" width="44" height="460" fill="var(--map-road)"/>
+          <rect x="0" y="345" width="430" height="32" fill="var(--map-road)"/>
+          <rect x="294" y="0" width="32" height="210" fill="var(--map-road)"/>
+          <!-- Road lines -->
+          <line x1="0" y1="227" x2="430" y2="227" stroke="var(--map-dash)" stroke-width="1.5" stroke-dasharray="22,16"/>
+          <line x1="190" y1="0" x2="190" y2="460" stroke="var(--map-dash)" stroke-width="1.5" stroke-dasharray="22,16"/>
+          <!-- Buildings -->
+          <rect x="20" y="50" width="120" height="135" fill="var(--map-bld)" rx="8"/>
+          <rect x="30" y="60" width="100" height="115" fill="var(--map-bld2)" rx="6"/>
+          <rect x="40" y="74" width="28" height="18" rx="3" fill="var(--green)" opacity=".12"/>
+          <rect x="76" y="74" width="28" height="18" rx="3" fill="var(--blue)" opacity=".12"/>
+          <text x="90" y="142" text-anchor="middle" fill="var(--text3)" font-size="9" font-family="Plus Jakarta Sans" font-weight="600">Оффис байр</text>
+          <rect x="234" y="30" width="120" height="155" fill="var(--map-bld)" rx="8"/>
+          <rect x="244" y="40" width="100" height="135" fill="var(--map-bld2)" rx="6"/>
+          <text x="294" y="118" text-anchor="middle" fill="var(--text3)" font-size="9" font-family="Plus Jakarta Sans" font-weight="600">Төв зах</text>
+          <rect x="20" y="265" width="128" height="62" fill="var(--map-bld)" rx="8"/>
+          <text x="84" y="300" text-anchor="middle" fill="var(--text3)" font-size="9" font-family="Plus Jakarta Sans" font-weight="600">Зочид буудал</text>
+          <rect x="234" y="265" width="156" height="62" fill="var(--map-bld)" rx="8"/>
+          <text x="312" y="300" text-anchor="middle" fill="var(--text3)" font-size="9" font-family="Plus Jakarta Sans" font-weight="600">Дэлгүүрийн төв</text>
+          <rect x="20" y="378" width="110" height="72" fill="var(--map-bld)" rx="8"/>
+          <rect x="234" y="378" width="156" height="72" fill="var(--map-bld)" rx="8"/>
+          <!-- Street labels -->
+          <text x="98" y="216" text-anchor="middle" fill="var(--text3)" font-size="10" font-family="Plus Jakarta Sans" font-weight="600">Сансар гудамж</text>
+          <text x="158" y="100" text-anchor="middle" fill="var(--text3)" font-size="10" font-family="Plus Jakarta Sans" font-weight="600" transform="rotate(-90,158,100)">Баянзүрх</text>
+
+          <!-- Parking pins -->
+          <g class="map-pin" id="pin1" onclick="mapPinClick('Сансар Plaza','0.3 км','₮500',12,24)">
+            <circle cx="112" cy="186" r="22" fill="#00C96B" opacity=".12"/>
+            <circle cx="112" cy="186" r="15" fill="#00C96B"/>
+            <circle cx="112" cy="186" r="13" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+            <text x="112" y="192" text-anchor="middle" fill="white" font-size="13" font-weight="800" font-family="Plus Jakarta Sans">P</text>
+            <rect x="86" y="156" width="52" height="20" rx="10" fill="#00C96B"/>
+            <text x="112" y="170" text-anchor="middle" fill="white" font-size="9" font-weight="700" font-family="Plus Jakarta Sans">12 байрлал</text>
+          </g>
+          <g class="map-pin" id="pin2" onclick="mapPinClick('Гандан авто','0.8 км','₮300',3,20)">
+            <circle cx="258" cy="186" r="22" fill="#F59E0B" opacity=".12"/>
+            <circle cx="258" cy="186" r="15" fill="#F59E0B"/>
+            <circle cx="258" cy="186" r="13" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+            <text x="258" y="192" text-anchor="middle" fill="white" font-size="13" font-weight="800" font-family="Plus Jakarta Sans">P</text>
+            <rect x="234" y="156" width="48" height="20" rx="10" fill="#F59E0B"/>
+            <text x="258" y="170" text-anchor="middle" fill="white" font-size="9" font-weight="700" font-family="Plus Jakarta Sans">3 байрлал</text>
+          </g>
+          <g class="map-pin" id="pin3" onclick="mapPinClick('State Dept.','1.2 км','₮400',0,40)">
+            <circle cx="354" cy="170" r="22" fill="#EF4444" opacity=".12"/>
+            <circle cx="354" cy="170" r="15" fill="#EF4444"/>
+            <circle cx="354" cy="170" r="13" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+            <text x="354" y="176" text-anchor="middle" fill="white" font-size="13" font-weight="800" font-family="Plus Jakarta Sans">P</text>
+            <rect x="326" y="140" width="56" height="20" rx="10" fill="#EF4444"/>
+            <text x="354" y="154" text-anchor="middle" fill="white" font-size="9" font-weight="700" font-family="Plus Jakarta Sans">Дүүрсэн</text>
+          </g>
+          <g class="map-pin" id="pin4" onclick="mapPinClick('Цэнтрал тауэр','1.5 км','₮600',8,30)">
+            <circle cx="112" cy="326" r="22" fill="#00C96B" opacity=".12"/>
+            <circle cx="112" cy="326" r="15" fill="#00C96B"/>
+            <circle cx="112" cy="326" r="13" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+            <text x="112" y="332" text-anchor="middle" fill="white" font-size="13" font-weight="800" font-family="Plus Jakarta Sans">P</text>
+            <rect x="86" y="296" width="52" height="20" rx="10" fill="#00C96B"/>
+            <text x="112" y="310" text-anchor="middle" fill="white" font-size="9" font-weight="700" font-family="Plus Jakarta Sans">8 байрлал</text>
+          </g>
+
+          <!-- User location -->
+          <circle cx="190" cy="227" r="28" fill="#3B82F6" opacity=".06"/>
+          <circle cx="190" cy="227" r="18" fill="#3B82F6" opacity=".12"/>
+          <circle cx="190" cy="227" r="9" fill="#3B82F6"/>
+          <circle cx="190" cy="227" r="4" fill="white"/>
+          <circle cx="190" cy="227" r="9" fill="none" stroke="rgba(59,130,246,0.4)" stroke-width="2"><animate attributeName="r" values="9;20;9" dur="2.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.4;0;0.4" dur="2.5s" repeatCount="indefinite"/></circle>
+        </svg>
+
+        <div class="map-controls">
+          <div class="map-btn" onclick="showToast('GPS байршил тодорхойлогдлоо','info')">
+            <svg width="18" height="18" style="color:var(--green)"><use href="#ic-navigate"/></svg>
+          </div>
+          <div class="map-btn" onclick="showToast('Тодруулсан','info')">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--text2)"><line x1="12" y1="4" x2="12" y2="20"/><line x1="4" y1="12" x2="20" y2="12"/></svg>
+          </div>
+          <div class="map-btn" onclick="showToast('Жижигрүүлсэн','info')">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--text2)"><line x1="4" y1="12" x2="20" y2="12"/></svg>
+          </div>
+        </div>
+
+        <div class="map-layer-pill">
+          <div class="ml-btn active" id="mlStd" onclick="setMapLayer('std')">Стандарт</div>
+          <div class="ml-btn" id="mlSat" onclick="setMapLayer('sat')">Хиймэл</div>
+        </div>
+      </div>
+
+      <!-- Bottom sheet -->
+      <div class="bottom-sheet">
+        <div class="bs-handle"></div>
+        <div class="bs-title" id="bsTitle">Ойр орчмын зогсоол (4)</div>
+
+        <div class="p-item selected-pi" onclick="openParkModal('Сансар Plaza','Сансар, 3-р хороо','₮500/цаг',12,24)">
+          <div class="p-item-icon green"><svg width="20" height="20" style="color:var(--green)"><use href="#ic-park"/></svg></div>
+          <div class="p-item-body">
+            <div class="p-item-name">Сансар Plaza</div>
+            <div class="p-item-addr">Сансар, 3-р хороо, Баянзүрх</div>
+            <div class="p-item-row"><span class="p-tag green">12 чөлөөтэй</span><span class="p-tag green">24/7</span><span class="p-tag green">⭐ 4.8</span></div>
+          </div>
+          <div class="p-item-right"><div class="p-item-price">₮500</div><div class="p-item-unit">/цаг</div><div class="p-item-dist">0.3 км</div></div>
+        </div>
+
+        <div class="p-item" onclick="openParkModal('Гандан авто','Баянзүрх, Гандан','₮300/цаг',3,20)">
+          <div class="p-item-icon yellow"><svg width="20" height="20" style="color:var(--yellow)"><use href="#ic-park"/></svg></div>
+          <div class="p-item-body">
+            <div class="p-item-name">Гандан авто зогсоол</div>
+            <div class="p-item-addr">Баянзүрх дүүрэг, Гандан</div>
+            <div class="p-item-row"><span class="p-tag yellow">3 чөлөөтэй</span><span class="p-tag green">Хамгаалалттай</span></div>
+          </div>
+          <div class="p-item-right"><div class="p-item-price">₮300</div><div class="p-item-unit">/цаг</div><div class="p-item-dist">0.8 км</div></div>
+        </div>
+
+        <div class="p-item" style="opacity:.55;pointer-events:none">
+          <div class="p-item-icon red"><svg width="20" height="20" style="color:var(--red)"><use href="#ic-park"/></svg></div>
+          <div class="p-item-body">
+            <div class="p-item-name">Улсын их дэлгүүр</div>
+            <div class="p-item-addr">Чингэлтэй дүүрэг, Энхтайван</div>
+            <div class="p-item-row"><span class="p-tag red">Бүрэн дүүрсэн</span></div>
+          </div>
+          <div class="p-item-right"><div class="p-item-price">₮400</div><div class="p-item-unit">/цаг</div><div class="p-item-dist">1.2 км</div></div>
+        </div>
+
+        <div class="p-item" onclick="openParkModal('Цэнтрал тауэр','Чингэлтэй, Цэнтрал','₮600/цаг',8,30)">
+          <div class="p-item-icon green"><svg width="20" height="20" style="color:var(--green)"><use href="#ic-park"/></svg></div>
+          <div class="p-item-body">
+            <div class="p-item-name">Цэнтрал тауэр</div>
+            <div class="p-item-addr">Чингэлтэй дүүрэг, Цэнтрал</div>
+            <div class="p-item-row"><span class="p-tag green">8 чөлөөтэй</span><span class="p-tag green">Ухаалаг систем</span></div>
+          </div>
+          <div class="p-item-right"><div class="p-item-price">₮600</div><div class="p-item-unit">/цаг</div><div class="p-item-dist">1.5 км</div></div>
+        </div>
+      </div>
+
+      <!-- Park Modal -->
+      <div class="modal-overlay" id="parkModal">
+        <div class="modal-sheet">
+          <div class="modal-handle"></div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
+            <div>
+              <div class="modal-title" id="pmName">Зогсоол</div>
+              <div class="modal-sub" id="pmAddr">Хаяг</div>
+            </div>
+            <button class="modal-close" onclick="closeParkModal()"><svg width="14" height="14" style="color:var(--text2)"><use href="#ic-close"/></svg></button>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-bottom:18px">
+            <div class="p-tag green" id="pmAvailTag">12 байрлал</div>
+            <div class="p-tag green" id="pmOpenTag">24/7 нээлттэй</div>
+            <div class="p-tag green"><svg width="10" height="10" style="color:var(--green)"><use href="#ic-star"/></svg> <span id="pmRating">4.8</span></div>
+          </div>
+
+          <div class="pm-row"><span class="lbl">Цагийн үнэ</span><span class="val" id="pmPrice">₮500/цаг</span></div>
+          <div class="pm-row"><span class="lbl">Хамгийн бага хугацаа</span><span class="val">15 минут</span></div>
+          <div class="pm-divider"></div>
+
+          <div class="section-label">Машин сонгох</div>
+          <div class="vehicle-selector">
+            <div class="v-chip selected" id="vc1" onclick="selectVehicle(1)">
+              <svg width="14" height="14" style="color:currentColor"><use href="#ic-car"/></svg>
+              <span class="v-chip-plate">1234 АА</span>
+            </div>
+            <div class="v-chip" id="vc2" onclick="selectVehicle(2)">
+              <svg width="14" height="14" style="color:currentColor"><use href="#ic-car"/></svg>
+              <span class="v-chip-plate">5678 ВВ</span>
+            </div>
+          </div>
+
+          <div class="section-label">Төлбөр тооцоолол</div>
+          <div class="time-selector" style="justify-content:flex-start;gap:14px;">
+            <div style="width:46px;height:46px;border-radius:14px;background:rgba(0,201,107,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="20" height="20" style="color:var(--green)"><use href="#ic-clock"/></svg>
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:14px;font-weight:800;margin-bottom:3px;">Цаг урьдчилж сонгохгүй</div>
+              <div style="font-size:12px;color:var(--text2);line-height:1.5;font-weight:500;">Та орсон цагаасаа эхлэн бодит зогссон хугацаагаар төлнө. Хамгийн бага тооцоо: 15 минут.</div>
+            </div>
+          </div>
+
+          <div class="pm-total">
+            <div class="t-lbl">Нийт төлбөр</div>
+            <div class="t-val" id="pmTotal">₮1,000</div>
+          </div>
+          <button class="btn btn-green btn-full btn-lg" onclick="startParking()" style="justify-content:center">
+            <svg width="18" height="18"><use href="#ic-park"/></svg>
+            Зогсоолд орох
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ HISTORY ══ -->
+    <div class="screen" id="history">
+      <div class="page-hero">
+        <div class="page-title">Зогсоолын түүх</div>
+        <div class="page-subtitle">Бүх гүйлгээ, зогсоолын бүртгэл</div>
+      </div>
+      <div class="filter-tabs">
+        <div class="ftab active" onclick="filterHistory('all',this)">Бүгд</div>
+        <div class="ftab" onclick="filterHistory('paid',this)">Дууссан</div>
+        <div class="ftab" onclick="filterHistory('active',this)">Идэвхтэй</div>
+        <div class="ftab" onclick="filterHistory('cancelled',this)">Цуцлагдсан</div>
+      </div>
+      <div class="hist-list" id="histList"></div>
+    </div>
+
+    <!-- ══ PROFILE ══ -->
+    <div class="screen" id="profile">
+      <div class="page-hero" style="padding:16px 22px 10px">
+        <div class="page-title">Профайл</div>
+      </div>
+
+      <div class="prof-hero">
+        <button class="prof-edit-btn" onclick="openProfileEditModal()" aria-label="Профайл засах">
+          <svg width="16" height="16" style="color:var(--text2)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 113 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+        </button>
+        <div class="prof-avatar" id="profileAvatar">Б</div>
+        <div class="prof-info">
+          <div class="p-name" id="profileName">Болд-Эрдэнэ Д.</div>
+          <div class="p-email" id="profileEmail">bold@example.mn</div>
+          <div class="p-badge" id="profileBadge">⭐ Premium гишүүн</div>
+        </div>
+      </div>
+
+      <div class="prof-stats">
+        <div class="pstat">
+          <svg width="18" height="18" style="color:var(--green);margin-bottom:6px"><use href="#ic-park"/></svg>
+          <div class="psval" id="statParks">47</div><div class="pslbl">Зогсоол</div>
+        </div>
+        <div class="pstat">
+          <svg width="18" height="18" style="color:var(--green);margin-bottom:6px"><use href="#ic-clock"/></svg>
+          <div class="psval" id="statHours">183ц</div><div class="pslbl">Нийт цаг</div>
+        </div>
+        <div class="pstat">
+          <svg width="18" height="18" style="color:var(--green);margin-bottom:6px"><use href="#ic-chart"/></svg>
+          <div class="psval" id="statSpent">₮92К</div><div class="pslbl">Зарлага</div>
+        </div>
+      </div>
+
+      <!-- Wallet -->
+      <div class="wallet-card">
+        <div class="wc-top">
+          <div>
+            <div class="wc-label"><svg width="12" height="12" style="color:rgba(255,255,255,.4)"><use href="#ic-wallet"/></svg> ParkGo Хэтэвч</div>
+            <div class="wc-balance" id="walletBalFull">₮12,500</div>
+          </div>
+          <svg width="32" height="32" style="color:rgba(255,255,255,.15)"><use href="#ic-park"/></svg>
+        </div>
+        <div class="wc-actions">
+          <button class="wc-btn" onclick="openTopupModal()">
+            <svg width="13" height="13"><use href="#ic-wallet"/></svg> Цэнэглэх
+          </button>
+          <button class="wc-btn" onclick="showToast('Шилжүүлэх функц удахгүй!','info')">
+            <svg width="13" height="13"><use href="#ic-transfer"/></svg> Шилжүүлэх
+          </button>
+          <button class="wc-btn" onclick="goTab('history')">
+            <svg width="13" height="13"><use href="#ic-history"/></svg> Түүх
+          </button>
+        </div>
+      </div>
+
+      <!-- Vehicles -->
+      <div class="sec-hdr"><div class="sec-title">Бүртгэлтэй машинууд</div><div class="sec-link" onclick="openAddVehicle()">+ Нэмэх</div></div>
+      <div class="veh-list" id="vehList"></div>
+
+      <div class="divider"></div>
+
+      <!-- Menu -->
+      <div class="menu-list">
+        <div class="menu-item" onclick="openNotifSettings()">
+          <div class="menu-icon"><svg width="16" height="16" style="color:var(--text2)"><use href="#ic-bell"/></svg></div>
+          <div class="menu-text"><div class="menu-title">Мэдэгдэл тохиргоо</div><div class="menu-sub">Сануулга, push мессеж</div></div>
+          <span class="menu-badge">3</span>
+          <svg width="14" height="14" style="color:var(--text3)" class="menu-chevron"><use href="#ic-chevron"/></svg>
+        </div>
+        <div class="menu-item" onclick="showToast('Нууцлал тохиргоо удахгүй!','info')">
+          <div class="menu-icon"><svg width="16" height="16" style="color:var(--text2)"><use href="#ic-lock"/></svg></div>
+          <div class="menu-text"><div class="menu-title">Нууцлал ба аюулгүй байдал</div><div class="menu-sub">Нууц үг, 2FA баталгаажуулалт</div></div>
+          <svg width="14" height="14" style="color:var(--text3)" class="menu-chevron"><use href="#ic-chevron"/></svg>
+        </div>
+        <div class="menu-item" onclick="showToast('Картын тохиргоо удахгүй!','info')">
+          <div class="menu-icon"><svg width="16" height="16" style="color:var(--text2)"><use href="#ic-card"/></svg></div>
+          <div class="menu-text"><div class="menu-title">Төлбөрийн карт</div><div class="menu-sub">Mastercard •••• 1234</div></div>
+          <svg width="14" height="14" style="color:var(--text3)" class="menu-chevron"><use href="#ic-chevron"/></svg>
+        </div>
+        <div class="menu-item" onclick="openCoupons()">
+          <div class="menu-icon"><svg width="16" height="16" style="color:var(--text2)"><use href="#ic-gift"/></svg></div>
+          <div class="menu-text"><div class="menu-title">Урамшуулал ба купон</div><div class="menu-sub">2 идэвхтэй купон байна</div></div>
+          <span class="menu-badge">2</span>
+          <svg width="14" height="14" style="color:var(--text3)" class="menu-chevron"><use href="#ic-chevron"/></svg>
+        </div>
+        <div class="menu-item" onclick="showToast('Тусламжийн хэсэг удахгүй!','info')">
+          <div class="menu-icon"><svg width="16" height="16" style="color:var(--text2)"><use href="#ic-help"/></svg></div>
+          <div class="menu-text"><div class="menu-title">Тусламж ба дэмжлэг</div><div class="menu-sub">Асуулт, холбоо барих</div></div>
+          <svg width="14" height="14" style="color:var(--text3)" class="menu-chevron"><use href="#ic-chevron"/></svg>
+        </div>
+        <div class="menu-item" onclick="confirmLogout()">
+          <div class="menu-icon"><svg width="16" height="16" style="color:var(--red)"><use href="#ic-logout"/></svg></div>
+          <div class="menu-text"><div class="menu-title" style="color:var(--red)">Системээс гарах</div></div>
+          <svg width="14" height="14" style="color:var(--red)" class="menu-chevron"><use href="#ic-chevron"/></svg>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ══ PROFILE EDIT MODAL ══ -->
+    <div class="modal-overlay" id="profileEditModal" style="z-index:310">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+          <div>
+            <div class="modal-title">Профайл засах</div>
+            <div class="modal-sub" style="margin-bottom:0">Нэр болон имэйлээ шинэчилнэ</div>
+          </div>
+          <button class="modal-close" onclick="closeModal('profileEditModal')"><svg width="14" height="14" style="color:var(--text2)"><use href="#ic-close"/></svg></button>
+        </div>
+        <div class="form-grid">
+          <div>
+            <div class="label">Нэр</div>
+            <input class="input" id="editProfileName" placeholder="Нэрээ оруулна уу">
+          </div>
+          <div>
+            <div class="label">Имэйл</div>
+            <input class="input" id="editProfileEmail" placeholder="name@example.mn">
+          </div>
+        </div>
+        <button class="btn btn-green btn-full btn-lg" onclick="saveProfileEdit()" style="justify-content:center">
+          <svg width="16" height="16"><use href="#ic-check"/></svg> Хадгалах
+        </button>
+      </div>
+    </div>
+
+    <!-- ══ ADD VEHICLE MODAL ══ -->
+    <div class="modal-overlay" id="addVehicleModal" style="z-index:310">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+          <div>
+            <div class="modal-title">Машин нэмэх</div>
+            <div class="modal-sub" style="margin-bottom:0">Дугаар болон тайлбар оруулна уу</div>
+          </div>
+          <button class="modal-close" onclick="closeModal('addVehicleModal')"><svg width="14" height="14" style="color:var(--text2)"><use href="#ic-close"/></svg></button>
+        </div>
+        <div class="form-grid">
+          <div>
+            <div class="label">Улсын дугаар</div>
+            <input class="input" id="newVehiclePlate" placeholder="1234 АА" maxlength="8">
+          </div>
+          <div>
+            <div class="label">Тайлбар</div>
+            <input class="input" id="newVehicleName" placeholder="Toyota Prius 2022 · Цагаан">
+          </div>
+        </div>
+        <div class="helper">Шинэ машин нэмэгдмэгц төлбөр, зогсоол эхлүүлэх хэсэгт автоматаар харагдана.</div>
+        <div style="height:12px"></div>
+        <button class="btn btn-green btn-full btn-lg" onclick="saveVehicle()" style="justify-content:center">
+          <svg width="16" height="16"><use href="#ic-car"/></svg> Машин хадгалах
+        </button>
+      </div>
+    </div>
+
+
+    <!-- ══ PAY MODAL ══ -->
+    <div class="modal-overlay" id="payModal" style="z-index:300">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <div class="modal-title">Зогсоолын төлбөр</div>
+          <button class="modal-close" onclick="closePayModal()"><svg width="14" height="14" style="color:var(--text2)"><use href="#ic-close"/></svg></button>
+        </div>
+        <div class="pay-amount">
+          <div class="pay-lbl">Нийт дүн</div>
+          <div class="pay-val" id="payAmount">₮1,500</div>
+        </div>
+        <div class="pay-breakdown">
+          <div class="pay-break-row"><span>Паркийн төлбөр</span><span class="r" id="pb1">₮1,250</span></div>
+          <div class="pay-break-row"><span>Үйлчилгээний хураамж</span><span class="r">₮150</span></div>
+          <div class="pay-break-row"><span>НӨАТ (10%)</span><span class="r" id="pb2">₮125</span></div>
+          <div class="pay-break-row total"><span>Нийт төлөх дүн</span><span class="r" id="pb3">₮1,525</span></div>
+        </div>
+        <div class="section-label" style="margin-bottom:12px">Төлбөрийн арга</div>
+        <div class="pay-methods">
+          <div class="pay-method sel" id="pm1" onclick="selectPayMethod(1)">
+            <svg width="22" height="22" style="color:var(--green)"><use href="#ic-wallet"/></svg>
+            <div class="pm-m-name">Хэтэвч</div>
+          </div>
+          <div class="pay-method" id="pm2" onclick="selectPayMethod(2)">
+            <svg width="22" height="22" style="color:var(--text2)"><use href="#ic-card"/></svg>
+            <div class="pm-m-name">Карт</div>
+          </div>
+          <div class="pay-method" id="pm3" onclick="selectPayMethod(3)">
+            <svg width="22" height="22" style="color:var(--text2)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5"/></svg>
+            <div class="pm-m-name">QPay</div>
+          </div>
+        </div>
+        <button class="btn btn-green btn-full btn-lg" onclick="confirmPayment()" style="justify-content:center">
+          <svg width="18" height="18"><use href="#ic-check"/></svg>
+          Төлбөр баталгаажуулах
+        </button>
+      </div>
+    </div>
+
+    <!-- ══ EXTEND MODAL ══ -->
+    <div class="modal-overlay" id="extendModal" style="z-index:300">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <svg width="20" height="20" style="color:var(--green)"><use href="#ic-clock"/></svg>
+            <span class="modal-title">Цаг сунгах</span>
+          </div>
+          <button class="modal-close" onclick="closeExtendModal()"><svg width="14" height="14" style="color:var(--text2)"><use href="#ic-close"/></svg></button>
+        </div>
+        <div style="text-align:center;margin-bottom:22px">
+          <div class="section-label" style="margin-bottom:14px">Нэмэх хугацаа</div>
+          <div class="time-selector" style="max-width:220px;margin:0 auto 16px">
+            <button class="time-btn" onclick="changeExtend(-1)">−</button>
+            <div style="text-align:center"><div class="time-val" id="extendHours">1</div><div class="time-lbl">цаг</div></div>
+            <button class="time-btn" onclick="changeExtend(1)">+</button>
+          </div>
+          <div style="font-size:32px;font-weight:800;color:var(--green);font-family:var(--mono)" id="extendCost">₮500</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:4px;font-weight:500">нэмэлт төлбөр</div>
+        </div>
+        <button class="btn btn-green btn-full btn-lg" onclick="confirmExtend()" style="justify-content:center">
+          <svg width="18" height="18"><use href="#ic-check"/></svg> Цаг сунгах
+        </button>
+      </div>
+    </div>
+
+    <!-- ══ QR MODAL ══ -->
+    <div class="modal-overlay" id="qrModal" style="z-index:300">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <div class="modal-title">Зогсоолын QR код</div>
+          <button class="modal-close" onclick="closeModal('qrModal')"><svg width="14" height="14" style="color:var(--text2)"><use href="#ic-close"/></svg></button>
+        </div>
+        <div class="modal-sub">Гарахдаа энэ QR кодыг уншуулна уу</div>
+        <div class="qr-content">
+          <div class="qr-box">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <!-- QR code pattern -->
+              <rect width="100" height="100" fill="white"/>
+              <rect x="5" y="5" width="30" height="30" rx="3" fill="black"/>
+              <rect x="9" y="9" width="22" height="22" rx="2" fill="white"/>
+              <rect x="13" y="13" width="14" height="14" rx="1" fill="black"/>
+              <rect x="65" y="5" width="30" height="30" rx="3" fill="black"/>
+              <rect x="69" y="9" width="22" height="22" rx="2" fill="white"/>
+              <rect x="73" y="13" width="14" height="14" rx="1" fill="black"/>
+              <rect x="5" y="65" width="30" height="30" rx="3" fill="black"/>
+              <rect x="9" y="69" width="22" height="22" rx="2" fill="white"/>
+              <rect x="13" y="73" width="14" height="14" rx="1" fill="black"/>
+              <!-- Data modules -->
+              <rect x="40" y="5" width="5" height="5" fill="black"/><rect x="50" y="5" width="5" height="5" fill="black"/><rect x="60" y="5" width="5" height="5" fill="black"/>
+              <rect x="40" y="12" width="5" height="5" fill="black"/><rect x="55" y="12" width="5" height="5" fill="black"/>
+              <rect x="45" y="20" width="5" height="5" fill="black"/><rect x="60" y="20" width="5" height="5" fill="black"/>
+              <rect x="5" y="40" width="5" height="5" fill="black"/><rect x="15" y="40" width="5" height="5" fill="black"/><rect x="25" y="40" width="5" height="5" fill="black"/>
+              <rect x="5" y="50" width="5" height="5" fill="black"/><rect x="20" y="50" width="5" height="5" fill="black"/>
+              <rect x="40" y="40" width="5" height="5" fill="black"/><rect x="50" y="40" width="5" height="5" fill="black"/><rect x="60" y="45" width="5" height="5" fill="black"/>
+              <rect x="45" y="55" width="5" height="5" fill="black"/><rect x="55" y="60" width="5" height="5" fill="black"/><rect x="65" y="55" width="5" height="5" fill="black"/>
+              <rect x="70" y="40" width="5" height="5" fill="black"/><rect x="80" y="45" width="5" height="5" fill="black"/><rect x="90" y="40" width="5" height="5" fill="black"/>
+              <rect x="40" y="70" width="5" height="5" fill="black"/><rect x="50" y="75" width="5" height="5" fill="black"/><rect x="60" y="70" width="5" height="5" fill="black"/>
+              <rect x="70" y="65" width="5" height="5" fill="black"/><rect x="80" y="70" width="5" height="5" fill="black"/><rect x="90" y="65" width="5" height="5" fill="black"/>
+              <rect x="40" y="85" width="5" height="5" fill="black"/><rect x="55" y="90" width="5" height="5" fill="black"/><rect x="70" y="85" width="5" height="5" fill="black"/><rect x="85" y="90" width="5" height="5" fill="black"/>
+            </svg>
+          </div>
+          <div class="qr-label">Таны зогсоолын байрлал</div>
+          <div class="qr-slot" id="qrSlot">A-12</div>
+          <div class="qr-sub" style="margin-top:8px">QR кодыг зогсоолын гарцанд уншуулна уу</div>
+        </div>
+        <button class="btn btn-green btn-full btn-lg" onclick="closeModal('qrModal')" style="justify-content:center">Ойлголоо</button>
+      </div>
+    </div>
+
+    <!-- ══ TOPUP MODAL ══ -->
+    <div class="modal-overlay" id="topupModal" style="z-index:300">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <div class="modal-title">Хэтэвч цэнэглэх</div>
+          <button class="modal-close" onclick="closeModal('topupModal')"><svg width="14" height="14" style="color:var(--text2)"><use href="#ic-close"/></svg></button>
+        </div>
+        <div class="modal-sub">Дүнгийн хэмжээ сонгох</div>
+        <div class="topup-amounts">
+          <div class="topup-chip sel" id="tc5" onclick="selectTopup(5000,this)"><div class="chip-amt">₮5,000</div><div class="chip-lbl">Бага</div></div>
+          <div class="topup-chip" id="tc10" onclick="selectTopup(10000,this)"><div class="chip-amt">₮10,000</div><div class="chip-lbl">Дунд</div></div>
+          <div class="topup-chip" id="tc20" onclick="selectTopup(20000,this)"><div class="chip-amt">₮20,000</div><div class="chip-lbl">Том</div></div>
+          <div class="topup-chip" id="tc30" onclick="selectTopup(30000,this)"><div class="chip-amt">₮30,000</div><div class="chip-lbl">Их</div></div>
+          <div class="topup-chip" id="tc50" onclick="selectTopup(50000,this)"><div class="chip-amt">₮50,000</div><div class="chip-lbl">Маш их</div></div>
+          <div class="topup-chip" id="tc100" onclick="selectTopup(100000,this)"><div class="chip-amt">₮100,000</div><div class="chip-lbl">Max</div></div>
+        </div>
+        <div class="pm-total" style="margin-bottom:16px">
+          <div class="t-lbl">Цэнэглэх дүн</div>
+          <div class="t-val" id="topupAmt">₮5,000</div>
+        </div>
+        <div class="section-label" style="margin-bottom:10px">Төлбөрийн арга</div>
+        <div class="pay-methods" style="margin-bottom:16px">
+          <div class="pay-method sel" id="tpm1" onclick="selectTopupMethod(1)">
+            <svg width="20" height="20" style="color:var(--green)"><use href="#ic-card"/></svg>
+            <div class="pm-m-name">Карт</div>
+          </div>
+          <div class="pay-method" id="tpm2" onclick="selectTopupMethod(2)">
+            <svg width="20" height="20" style="color:var(--text2)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5"/></svg>
+            <div class="pm-m-name">QPay</div>
+          </div>
+          <div class="pay-method" id="tpm3" onclick="selectTopupMethod(3)">
+            <svg width="20" height="20" style="color:var(--text2)"><use href="#ic-transfer"/></svg>
+            <div class="pm-m-name">Интернет банк</div>
+          </div>
+        </div>
+        <button class="btn btn-green btn-full btn-lg" onclick="confirmTopup()" style="justify-content:center">
+          <svg width="18" height="18"><use href="#ic-wallet"/></svg> Цэнэглэх
+        </button>
+      </div>
+    </div>
+
+    <!-- ══ CANCEL MODAL ══ -->
+    <div class="modal-overlay" id="cancelModal" style="z-index:350">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="danger-zone">
+          <div class="dz-icon">⚠️</div>
+          <div class="dz-title">Зогсоол цуцлах уу?</div>
+          <div class="dz-desc">Та зогсоолоо цуцлах гэж байна. Цуцалсны дараа дахин захиалах шаардлагатай болно.</div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:4px">
+          <button class="btn btn-ghost btn-full btn-lg" onclick="closeModal('cancelModal')" style="justify-content:center">Болих</button>
+          <button class="btn btn-red btn-full btn-lg" onclick="cancelParking()" style="justify-content:center">Тийм, цуцлах</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ LOGOUT MODAL ══ -->
+    <div class="modal-overlay" id="logoutModal" style="z-index:350">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="danger-zone">
+          <div class="dz-icon">👋</div>
+          <div class="dz-title">Гарах уу?</div>
+          <div class="dz-desc">Та системээс гарах гэж байна. Дараа дахин нэвтрэх боломжтой.</div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:4px">
+          <button class="btn btn-ghost btn-full btn-lg" onclick="closeModal('logoutModal')" style="justify-content:center">Болих</button>
+          <button class="btn btn-red btn-full btn-lg" onclick="doLogout()" style="justify-content:center">Гарах</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ NOTIFICATION PANEL ══ -->
+    <div class="notif-panel" id="notifPanel">
+      <div class="notif-header">
+        <div class="notif-back" onclick="closeNotifPanel()">
+          <svg width="16" height="16" style="color:var(--text2)"><use href="#ic-close"/></svg>
+        </div>
+        <div class="notif-title">Мэдэгдлүүд</div>
+        <div class="sec-link" onclick="markAllRead()">Бүгд уншсан</div>
+      </div>
+      <div class="notif-list">
+        <div class="notif-item unread" onclick="markRead(this)">
+          <div class="notif-icon green"><svg width="18" height="18" style="color:var(--green)"><use href="#ic-check"/></svg></div>
+          <div class="notif-body">
+            <div class="n-title">Зогсоол амжилттай захиалагдлаа</div>
+            <div class="n-desc">Сансар Plaza — байрлал A-12. Таны зогсоол баталгаажлаа.</div>
+            <div class="n-time">2 цагийн өмнө</div>
+          </div>
+          <div class="unread-dot"></div>
+        </div>
+        <div class="notif-item unread" onclick="markRead(this)">
+          <div class="notif-icon yellow"><svg width="18" height="18" style="color:var(--yellow)"><use href="#ic-clock"/></svg></div>
+          <div class="notif-body">
+            <div class="n-title">Зогсоолын хугацаа дуусах гэж байна</div>
+            <div class="n-desc">Таны захиалсан хугацаа 15 минутын дараа дуусна.</div>
+            <div class="n-time">3 цагийн өмнө</div>
+          </div>
+          <div class="unread-dot"></div>
+        </div>
+        <div class="notif-item unread" onclick="markRead(this)">
+          <div class="notif-icon blue"><svg width="18" height="18" style="color:var(--blue)"><use href="#ic-wallet"/></svg></div>
+          <div class="notif-body">
+            <div class="n-title">Хэтэвч цэнэглэгдлээ</div>
+            <div class="n-desc">₮10,000 амжилттай цэнэглэгдлээ. Үлдэгдэл: ₮22,500</div>
+            <div class="n-time">Өчигдөр</div>
+          </div>
+          <div class="unread-dot"></div>
+        </div>
+        <div class="notif-item" onclick="markRead(this)">
+          <div class="notif-icon green"><svg width="18" height="18" style="color:var(--green)"><use href="#ic-gift"/></svg></div>
+          <div class="notif-body">
+            <div class="n-title">Шинэ купон ирлээ!</div>
+            <div class="n-desc">20% хямдрал авах боломжтой. 3 хоногийн хугацаа байна.</div>
+            <div class="n-time">2 өдрийн өмнө</div>
+          </div>
+        </div>
+        <div class="notif-item" onclick="markRead(this)">
+          <div class="notif-icon red"><svg width="18" height="18" style="color:var(--red)"><use href="#ic-close"/></svg></div>
+          <div class="notif-body">
+            <div class="n-title">Зогсоол цуцлагдлаа</div>
+            <div class="n-desc">State Dept. — захиалга цуцлагдсан. Буцаан олголт хийгдэнэ.</div>
+            <div class="n-time">3 өдрийн өмнө</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /screens -->
+
+  <!-- TABBAR -->
+  <div class="tabbar">
+    <div class="tab active" id="tab-home" onclick="goTab('home')">
+      <div class="tab-bg"></div>
+      <div class="tab-icon"><svg width="22" height="22" style="color:var(--green)" id="ti-home"><use href="#ic-home"/></svg></div>
+      <div class="tab-label">Нүүр</div>
+    </div>
+    <div class="tab" id="tab-map" onclick="goTab('map')">
+      <div class="tab-bg"></div>
+      <div class="tab-icon"><svg width="22" height="22" style="color:var(--text3)" id="ti-map"><use href="#ic-map"/></svg></div>
+      <div class="tab-label">Зогсоол</div>
+    </div>
+    <div class="tab" id="tab-history" onclick="goTab('history')">
+      <div class="tab-bg"></div>
+      <div class="tab-icon" style="position:relative">
+        <svg width="22" height="22" style="color:var(--text3)" id="ti-history"><use href="#ic-history"/></svg>
+        <div class="tab-dot" id="histDot"></div>
+      </div>
+      <div class="tab-label">Түүх</div>
+    </div>
+    <div class="tab" id="tab-profile" onclick="goTab('profile')">
+      <div class="tab-bg"></div>
+      <div class="tab-icon"><svg width="22" height="22" style="color:var(--text3)" id="ti-profile"><use href="#ic-person"/></svg></div>
+      <div class="tab-label">Профайл</div>
+    </div>
+  </div>
+</div><!-- /phone -->
+
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
